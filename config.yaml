@@ -1,0 +1,102 @@
+# ============================================================================
+#  Inconsciel — réglages.
+#  La section « cadre » est GELÉE à l'armement de l'œuvre : son empreinte est
+#  écrite dans archive/manifeste.json et vérifiée à chaque exécution. Si elle
+#  change, la machine refuse de tenir séance (le registre le dit).
+#  La section « technique » ne touche pas au cadre (délais, reprises).
+# ============================================================================
+cadre:
+  modeles:
+    analysant:                 # Mistral Small 4, servi par Infomaniak (API au format d'OpenAI)
+      fournisseur: infomaniak
+      id: mistralai/Mistral-Small-4-119B-2603
+      effort: high             # reasoning_effort : « high » rend la pensée brute (la rumination) ; « none » n'en rend pas
+      max_tokens: 16000        # pensée comprise
+      retrait_confirme_h: 24   # absent du catalogue d'Infomaniak pendant 24 h : la cure s'arrête
+    analyste:
+      fournisseur: anthropic
+      id: claude-sonnet-5-5
+      effort: low
+      max_tokens: 6000
+    famille_successeur_analyste: sonnet      # « le Sonnet le plus récent »
+
+  temps:                       # temps d'équivalence, calculé sur la parole
+    mots_par_minute: 130       # débit de l'analysant (et de l'analyste)
+    silence_analysant_s: 20    # durée attribuée à un silence de l'analysant
+    silence_analyste_s: 5      # durée attribuée à un silence de l'analyste
+    minimum_min: 10            # pas de coupure avant
+    maximum_min: 40            # arrêt automatique
+
+  seance:
+    interpretations_max: 1     # CITATION ou ÉNIGME
+    silences_consecutifs_fin: 3   # silences de suite de l'analysant : la séance s'arrête
+
+  agenda:
+    seances_par_semaine: 3
+    jours: [0, 1, 2, 3, 4, 5]  # jours d'AFFICHAGE : lundi = 0 … samedi = 5 ; jamais le dimanche
+    fenetres_affichage:        # toute la séance s'affiche dans l'une de ces fenêtres ;
+      - ["08:00", "10:00"]     # elle est annoncée à une heure ronde, et produite la veille à cette heure
+      - ["17:00", "21:00"]
+    decalage_max_min: 10       # le démarrage réel est tiré entre 10 min d'avance et 10 min de retard
+
+  oeuvre:
+    lancement: "2027-01-01"
+    premiere_seance: "2027-01-02"   # samedi : affichage ; production le 1er janvier, même heure
+
+  memoire:                     # la mémoire de l'analysant : un oubli rapide les premiers jours, puis lent
+    part_rapide: 0.6           # part du souvenir qui s'efface vite…
+    constante_rapide_jours: 1.5  # …avec cette constante (environ la moitié reste après 2 jours, un tiers après 7)
+    demi_vie_jours: 30.44      # le reste s'efface de moitié chaque mois
+    plancher_mots: 1
+    reminiscence:              # parfois, un souvenir ancien remonte, le temps d'une séance
+      probabilite: 0.1         # une séance sur dix environ
+      age_min_jours: 7         # parmi les souvenirs d'au moins une semaine
+
+  nuit:                        # avant chaque séance, quelques mots du ciel d'un lieu et un mot de l'actualité
+    probabilite: 1.0           # une nuit avant chaque séance
+    mots_max: 3                # mots du ciel : un à trois
+    constante_oubli_jours: 2   # ils s'effacent vite, et peuvent disparaître tout à fait
+    lieu: { nom: Bourges, latitude: 47.0811, longitude: 2.3988 }   # à confirmer
+    actualite:                 # et un seul mot commun de l'actualité du moment (jamais un nom propre)
+      sources:                 # la première qui répond ; une page d'accueil suffit si elle annonce son flux
+        - https://www.lechoduberry.fr/        # L'Écho du Berry (adresse à vérifier au pré-vol)
+        - https://www.leberry.fr/             # Le Berry Républicain, en repli
+        - https://www.francetvinfo.fr/titres.rss
+      parmi_les_plus_frequents: 10   # le mot est tiré au hasard parmi les dix plus fréquents…
+      eviter_derniers: 7             # …en écartant ceux des sept dernières nuits
+
+  carnet:                      # le carnet de l'analyste
+    mots_par_carnet: 11000     # 75 pages lignées, ~150 mots la page
+    facteur_min: 4             # à chaque carnet neuf, les anciens sont réduits
+    facteur_max: 20            #   d'un facteur tiré entre ces bornes
+    plancher_mots: 1
+
+technique:
+  delai_appel_s: 600           # délai d'attente d'un appel à l'API
+  reprises_s: [10, 30, 60, 120, 300, 600]   # attentes entre deux essais d'un appel
+  essais_apres_echec: 6         # après un appel en échec (reprises épuisées), nouveaux essais…
+  attente_apres_echec_s: 300   # …espacés de cinq minutes, dans la même exécution
+  duree_max_execution_min: 300 # au-delà, l'exécution s'arrête proprement ; la suivante reprend
+  prix_par_million:            # pour l'estimation du coût (Anthropic relevé le 19/11/2026, Infomaniak le 23/11/2026, HT)
+    claude-opus-5-5:   { devise: USD, entree: 4.0, sortie: 20.0, cache_ecriture: 5.0, cache_lecture: 0.20 }
+    claude-sonnet-5-5: { devise: USD, entree: 2.0, sortie: 10.0, cache_ecriture: 2.5, cache_lecture: 0.10 }
+    mistralai/Mistral-Small-4-119B-2603: { devise: CHF, entree: 0.20, sortie: 0.75, cache_ecriture: 0, cache_lecture: 0 }
+
+page:                          # la page (hors cadre : modifiable pendant la cure)
+  mise_en_page: ligne          # ligne : une ligne fine et un trait noir ; fadette : la mise en page de Fadette
+  documentation:               # un seul lien, à droite de la ligne du haut, vers une archive zip
+    fr: documentation
+    en: documentation
+    dossier: docs/documentation  # les PDF déposés ici (I à IV, et les éditions du journal) forment l'archive
+    archive: inconsciel-documentation.zip
+  sous_titre_fr: ""            # mise en page « fadette » seulement
+  sous_titre_en: ""
+  pied_fr: "Inconsciel &middot; Marcel Simplexe &middot; 2027"
+  pied_en: "Inconsciel &middot; Marcel Simplexe &middot; 2027"
+  ecoute:                      # le rythme d'affichage : celui de la production
+    delai_max_s: 6             # aucun délai entre deux fragments plus long
+    pause_max_s: 45            # aucune pause entre deux paroles plus longue (pannes, reprises)
+    virgule_s: 0.3             # pour les mots de l'analyste : temps d'arrêt après la ponctuation
+    point_s: 0.8
+    suspension_s: 1.5
+    paragraphe_s: 1.5

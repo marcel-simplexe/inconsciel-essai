@@ -1,0 +1,15 @@
+# Étiquettes techniques : la façon dont le harnais présente la séance et les carnets
+# aux modèles. Ce ne sont pas des textes d'acculturation ; elles sont gelées avec eux.
+analyste:
+  celui_qui_parle: "Celui qui parle :"
+  vous: "Vous :"
+  silence: "(silence)"
+  carnet_en_cours: "Votre carnet en cours :"
+  carnet_vide: "(vide)"
+  anciens_carnets: "Vos anciens carnets, tels qu'il en reste :"
+  carnet_numero: "Carnet {n}"
+  entree_date: "{date}"
+analysant:
+  silence: "…"
+  separateur_souvenirs: "\n\n—\n\n"
+  separateur_consigne: "\n\n—\n\n"

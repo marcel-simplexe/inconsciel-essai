@@ -1,0 +1,4 @@
+# Inconsciel — dépendances (Python 3.11)
+anthropic>=2.11,<3   # l'API d'Anthropic (effort, réflexion adaptative, cache)
+PyYAML>=6.0          # config.yaml
+tzdata>=2024.1       # l'heure de Paris, changement d'heure compris

@@ -1,0 +1,41 @@
+# La nuit : les mots du ciel qui peuvent se glisser, sans étiquette, parmi les restes
+# de souvenirs de l'analysant. Une table fixe, sans modèle. Gelée avec le cadre.
+temps:                      # codes météo de l'OMM (WMO), du jour du monde
+  "0": [clair]
+  "1": [clair]
+  "2": [nuages]
+  "3": [gris]
+  "45": [brouillard]
+  "48": [brouillard, givre]
+  "51": [bruine]
+  "53": [bruine]
+  "55": [bruine]
+  "56": [bruine, verglas]
+  "57": [bruine, verglas]
+  "61": [pluie]
+  "63": [pluie]
+  "65": [pluie]
+  "66": [pluie, verglas]
+  "67": [pluie, verglas]
+  "71": [neige]
+  "73": [neige]
+  "75": [neige]
+  "77": [neige]
+  "80": [averse]
+  "81": [averse]
+  "82": [averse]
+  "85": [neige]
+  "86": [neige]
+  "95": [orage]
+  "96": [orage, grêle]
+  "99": [orage, grêle]
+gel: [gel]                  # minimum sous 0 °C
+froid: [froid]              # maximum sous 5 °C
+chaleur: [chaleur]          # maximum au-dessus de 28 °C
+vent: [vent]                # rafales au-dessus de 40 km/h
+bourrasque: [bourrasque]    # au-dessus de 70 km/h
+jour_court: [obscur]        # moins de 9 h 30 de jour
+jour_long: [lumière]        # plus de 15 h de jour
+lune:
+  nouvelle: [lune noire]
+  pleine: [pleine lune]

@@ -1,0 +1,20 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html lang="fr" style="background:#FFFFFF"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="color-scheme" content="light">
+<title>Inconsciel</title>
+<script type="text/javascript">
+function _dec(s){return JSON.parse(decodeURIComponent(escape(window.atob(s))));}
+function lecteur(e){var E;try{E=_dec(e.getAttribute("data-ev"));}catch(x){return;}var base=parseFloat(e.getAttribute("data-base")),fin=parseFloat(e.getAttribute("data-fin"));var box=document.getElementById(e.getAttribute("data-cible"));if(!box){return;}function sanslib(){var l=document.getElementById(e.getAttribute("data-libelle")||"-");if(l){l.style.display="none";}}var cur=document.createElement("font");cur.color="#000000";cur.appendChild(document.createTextNode("_"));var g=null,i=0,cl=null;function ap(v){if(v[1]=="p"||v[1]=="i"){box.appendChild(cur);var p=document.createElement("p");g=p;if(v[1]=="i"){var it=document.createElement("i");it.appendChild(document.createTextNode("— "));p.appendChild(it);g=it;}else{p.align="justify";}box.insertBefore(p,cur);g.appendChild(cur);}else if(v[1]=="r"){g.insertBefore(document.createElement("br"),cur);}else{g.insertBefore(document.createTextNode(v[2]),cur);}}function avance(){var n=new Date().getTime();while(i<E.length&&base+E[i][0]<=n){ap(E[i]);i++;}if(i<E.length){setTimeout(avance,Math.max(20,base+E[i][0]-n));}else{if(cur.parentNode){cur.parentNode.removeChild(cur);}if(cl){clearInterval(cl);}}}function ouvre(){sanslib();box.appendChild(cur);cl=setInterval(function(){cur.style.visibility=(cur.style.visibility=="hidden")?"visible":"hidden";},500);avance();}var n0=new Date().getTime();if(n0>=base+fin){sanslib();for(i=0;i<E.length;i++){ap(E[i]);}if(cur.parentNode){cur.parentNode.removeChild(cur);}return;}if(n0<base){if(base-n0<2000000000){setTimeout(ouvre,base-n0);}}else{ouvre();}}
+function lecteurs(){var s=document.getElementsByTagName("span");var L=[];for(var k=0;k<s.length;k++){if(s[k].getAttribute("data-ev")){L.push(s[k]);}}for(var k=0;k<L.length;k++){lecteur(L[k]);}}
+</script>
+</head>
+<body bgcolor="#FFFFFF" text="#000000" link="#000000" vlink="#000000" alink="#000000" style="background:#FFFFFF;color:#000000">
+<basefont face="Times New Roman, Times, serif">
+<table width="764" border="0" cellpadding="0" cellspacing="0" align="center">
+<tr><td align="left" valign="bottom"><font face="Times New Roman, Times, serif" size="3"><b>Inconsciel</b></font>&nbsp;<font face="Times New Roman, Times, serif" size="2">(FR/<a href="en.html">EN</a>)</font></td><td align="right" valign="bottom"><font face="Times New Roman, Times, serif" size="2"><a href="documentation/inconsciel-documentation.zip">documentation</a></font></td></tr>
+<tr><td colspan="2"><hr noshade size="1" color="#000000"></td></tr>
+<tr><td colspan="2"><font face="Times New Roman, Times, serif">
+</font></td></tr>
+</table>
+<script type="text/javascript">lecteurs();</script>
+</body></html>
