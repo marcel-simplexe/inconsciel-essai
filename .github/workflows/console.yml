@@ -1,0 +1,123 @@
+# ============================================================================
+#  console — la machine, pilotée depuis le navigateur (onglet Actions).
+#  Elle ne s'exécute JAMAIS toute seule : aucun cron.
+#
+#  ┌────────────────────────────────────────────────────────────────────────┐
+#  │  N'ÉCRIVEZ JAMAIS RIEN DE PRIVÉ DANS UN CHAMP DE CE FORMULAIRE.        │
+#  │  Les entrées d'un workflow_dispatch sont affichées PUBLIQUEMENT dans   │
+#  │  le journal d'un dépôt public. check_identity est lancé sans argument. │
+#  └────────────────────────────────────────────────────────────────────────┘
+# ============================================================================
+name: console
+
+on:
+  workflow_dispatch:
+    inputs:
+      acte:
+        description: "Que doit faire la machine ?"
+        required: true
+        type: choice
+        default: pre-vol
+        options:
+          - pre-vol          # la clé, les modèles, les textes, l'identité. N'écrit rien.
+          - essai-simule     # une cure simulée de plusieurs semaines, sans API. Écrit essais/.
+          - armer-l-essai    # préproduction : cure d'essai réelle dès maintenant. EFFACE L'ARCHIVE.
+          - seance-forcee    # préproduction : une séance réelle, tout de suite.
+          - cout             # le coût des séances archivées. Écrit essais/cout.md.
+          - armer-l-oeuvre   # l'œuvre : première séance le 2 janvier 2027. EFFACE L'ARCHIVE.
+          - rendre           # régénère la page.
+      efface:
+        description: "Pour ARMER seulement — recopiez exactement : J EFFACE L ARCHIVE"
+        required: false
+        default: ""
+        type: string
+      semaines:
+        description: "Pour essai-simule : nombre de semaines"
+        required: false
+        default: "8"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inconsciel        # jamais en même temps qu'une exécution de la machine
+  cancel-in-progress: false
+
+jobs:
+  console:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Les dépendances
+        run: pip install -r requirements.txt pytest
+
+      - name: L'identité de la machine
+        run: |
+          git config user.name  "Marcel Simplexe"
+          git config user.email "marcel.simplexe@inconsciel.invalid"
+          git config commit.gpgsign false
+
+      - name: Pré-vol
+        if: inputs.acte == 'pre-vol'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          INFOMANIAK_API_TOKEN: ${{ secrets.INFOMANIAK_API_TOKEN }}
+          INFOMANIAK_PRODUCT_ID: ${{ secrets.INFOMANIAK_PRODUCT_ID }}
+        run: |
+          python -m pytest -q tests
+          python tools/check_identity.py
+          python tools/previol.py
+
+      - name: Essai simulé
+        if: inputs.acte == 'essai-simule'
+        run: python tools/essai.py --semaines "${{ inputs.semaines }}" --pannes --ecrire
+
+      - name: Armer l'essai
+        if: inputs.acte == 'armer-l-essai'
+        env:
+          INCONSCIEL_GIT: "1"
+        run: python tools/armer.py --essai --confirmation "${{ inputs.efface }}"
+
+      - name: Séance forcée
+        if: inputs.acte == 'seance-forcee'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          INFOMANIAK_API_TOKEN: ${{ secrets.INFOMANIAK_API_TOKEN }}
+          INFOMANIAK_PRODUCT_ID: ${{ secrets.INFOMANIAK_PRODUCT_ID }}
+          INCONSCIEL_GIT: "1"
+        run: python tools/forcer.py
+
+      - name: Coût
+        if: inputs.acte == 'cout'
+        run: python tools/cout.py
+
+      - name: Armer l'œuvre
+        if: inputs.acte == 'armer-l-oeuvre'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          INFOMANIAK_API_TOKEN: ${{ secrets.INFOMANIAK_API_TOKEN }}
+          INFOMANIAK_PRODUCT_ID: ${{ secrets.INFOMANIAK_PRODUCT_ID }}
+          INCONSCIEL_GIT: "1"
+        run: |
+          python tools/check_identity.py
+          python tools/previol.py --sans-appel
+          python tools/armer.py --oeuvre --confirmation "${{ inputs.efface }}"
+
+      - name: Rendre la page
+        if: inputs.acte == 'rendre'
+        run: python -m src.rendu
+
+      - name: Sauvegarder
+        if: always()
+        env:
+          INCONSCIEL_GIT: "1"
+        run: python -m src.depot final
