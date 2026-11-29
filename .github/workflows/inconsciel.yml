@@ -1,0 +1,62 @@
+# ============================================================================
+#  inconsciel — la machine. Une exécution chaque heure, de 7 h à 22 h environ
+#  (heure de Paris ; le cron est en UTC et couvre large). Une séance se produit la
+#  veille de son affichage, à la même heure, et s'affiche dans les fenêtres
+#  8 h - 10 h et 17 h - 21 h : le code vérifie l'heure de Paris, changement d'heure
+#  compris.
+#
+#  Une séance peut durer longtemps (un appel par bloc, une sauvegarde par bloc) :
+#  le délai du job est de 5 h 40. Les exécutions ne se chevauchent jamais
+#  (concurrency) : celle qui arrive pendant une séance attend son tour, puis
+#  trouve la séance finie. Si une exécution meurt, la suivante reprend la séance
+#  au dernier bloc sauvegardé (branche « seance-en-cours »).
+# ============================================================================
+name: inconsciel
+
+on:
+  schedule:
+    - cron: "17 6-21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inconsciel
+  cancel-in-progress: false
+
+jobs:
+  execution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Les dépendances
+        run: pip install -r requirements.txt
+
+      - name: L'identité de la machine
+        run: |
+          git config user.name  "Marcel Simplexe"
+          git config user.email "marcel.simplexe@inconsciel.invalid"
+          git config commit.gpgsign false
+
+      - name: Une exécution
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          INFOMANIAK_API_TOKEN: ${{ secrets.INFOMANIAK_API_TOKEN }}
+          INFOMANIAK_PRODUCT_ID: ${{ secrets.INFOMANIAK_PRODUCT_ID }}
+          INCONSCIEL_GIT: "1"
+        run: python -m src.machine
+
+      - name: Ne rien laisser derrière soi
+        if: always()
+        env:
+          INCONSCIEL_GIT: "1"
+        run: python -m src.depot final
