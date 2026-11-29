@@ -1,8 +1,8 @@
 # Inconsciel
 
-Marcel Simplexe, 2026-2027. Une parcelle du Cadastre ([cadastre.neocities.org](https://cadastre.neocities.org)).
+Marcel Simplexe, 2026-2027. 
 
-Ce dépôt est la machine. La documentation de l'œuvre (principes, caractéristiques techniques, journal d'exécution, note de fabrication) est une archive zip reconstruite à partir des PDF de `docs/documentation/`. La page de la cure est servie depuis `docs/` : en français par défaut (`index.html`), en anglais sur `en.html`. Chaque séance y est déposée, cachée, dès sa production ; elle s'écrit à son heure d'affichage, au rythme de sa production (`config.yaml`, section `page`).
+Ce dépôt est la machine. La documentation du travail (principes, caractéristiques techniques, journal d'exécution, note de fabrication) est une archive zip reconstruite à partir des PDF de `docs/documentation/`. La page de la cure est servie depuis `docs/` : en français par défaut (`index.html`), en anglais sur `en.html`. Chaque séance y est déposée, cachée, dès sa production ; elle s'écrit à son heure d'affichage, au rythme de sa production (`config.yaml`, section `page`).
 
 ## Fonctionnement
 
